@@ -1,7 +1,7 @@
 # Remote Sensing Project
 ![Project Banner](./Assets/Edited_Renders/data_visualization.jpg)
 ## About the Project 
-This project uses Sentinel-2 L2A composite bands, OpenTopography digital elevation models (DEMs), and Dynamic World V1 land cover labels. The goal was to understand August NDVI changes between 2024 and 2026 using change statistics and machine learning clustering models. The ROI spans Northern Vancouver, near Bowen Island and UBC campus. Data cleaning and statistical analysis were performed using Python and documented in Jupyter notebooks. Datasets were sourced through Google Earth Engine and OpenTopography as cited under [Citations](#data-citations). Data visualizations were created in Blender 3D to explore alternative visualization methods suited for science communication, marketing, and technological art.
+This project uses Sentinel-2 L2A composite bands, OpenTopography digital elevation models (DEMs), and Dynamic World V1 land cover labels. The goal was to understand August NDVI changes between 2024, 2025, and 2026 using change statistics, with exposure to machine learning clustering models. The ROI spans Northern Vancouver, near Bowen Island and UBC campus. Data cleaning and statistical analysis were performed using Python and documented in Jupyter notebooks. Datasets were sourced through Google Earth Engine and OpenTopography as cited under [Citations](#data-citations). Data visualizations were created in Blender 3D to explore alternative visualization methods suited for science communication, marketing, and technological art.
 
 ## Environment Setup and Dependencies:
 ### Corbel Spatial Geospatial Wheels Index
@@ -26,7 +26,14 @@ Preliminary analysis for NDVI, elevation, and slope statistics was performed und
 
 Unsupervised learning such as K-means clustering was used on both NDVI and DEM rasters. For each NDVI composite year, K-means clusters were detected from a combined feature set to visualize cluster change. K-means was run on a combined feature set, including NDVI, elevation, and slope, to understand any correlation between the DEM and NDVI between years. See [`data_cleaning.ipynb`](data_cleaning.ipynb) sections **K-Means Clustering and Correlation** and **K-Means NDVI Clustering** for more details.
 
-###  RandomForest using Dynamic World V1 Labels (WIP)
+###  RandomForest using Dynamic World V1 Labels 
+Alongside the unsupervised NDVI analysis, I trained a scikit-learn RandomForestClassifier on August 2026 Dynamic World (DW) V1 labels. The goal was to compare the K-Means NDVI clusters with DW's land-cover classes and gain exposure to supervised learning. Because Dynamic World labels are model-generated rather than hand-labelled, this approach relies on weak supervision and introduces some circularity.
+
+The training features include 2026 Sentinel-2 L2A bands (B2, B3, B4, B8), NDVI, elevation, and slope. DW V1 contains nine standard classes (Water, Trees, Grass, Flooded Vegetation, Shrub and Scrub, Built, Bare, and Snow and Ice). I excluded Water, Flooded Vegetation, and Snow and Ice. These were filtered out to isolate summer months, track vegetation changes, and remove low-count pixels. 
+
+The model was trained on a 200,000-pixel subset and evaluated with a spatial block split (250 x 250 pixel blocks). Light tuning of max_features, min_samples_leaf, and n_estimators found default settings performed best. Additionally, I compared a random 70:30 pixel split with the spatial block split, and trained on subsets of different sizes (10,000 to 200,000 pixels), to see how train versus test accuracy, false alarms, misses and per-class F1 changed, and to check for overfitting. I examined the misclassified pixels, mapping where the forest and DW disagreed and comparing feature profiles across classes, to see which classes were confused with which and what terrain those pixels share.
+
+I then applied the trained model to the 2024–2026 composites to predict land-cover labels and assess annual variation. They were compared with the K-Means clusters. See sections **RandomForest Classification against Dynamic World V1** and **RandomForest Prediction Class Predictions for 2024-2026** in [`data_cleaning.ipynb`](data_cleaning.ipynb) for the full analysis.
 
 ### Analysis Results (WIP) 
 
@@ -62,7 +69,7 @@ Contains modified Copernicus Sentinel data [2015-present].
 
 #### Harmonized Sentinel-2 L2A MSI Dataset
 **Dataset**: [Harmonized Sentinel-2 L2A MSI](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED#terms-of-use)<br>
-**Dataset Name**: Multiple images from Harmonized Sentinel-2 MSI: MultiSpectral Instrument, Level-2A (SR), see EE filters in *earth_engine_data.ipynb*.<br> 
+**Dataset Name**: Multiple images from Harmonized Sentinel-2 MSI: MultiSpectral Instrument, Level-2A (SR), see EE filters in [`earth_engine_data.ipynb`](earth_engine_data.ipynb.ipynb).<br> 
 **Dataset Citation**: European Union/ESA/Copernicus<br> 
 **Use License**: Terms and Conditions of the Copernicus Sentinel Data
 
