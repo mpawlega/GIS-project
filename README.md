@@ -9,7 +9,7 @@ The wheels index was used as a supplement for missing dependencies after install
 **GitHub**: [Corbel Spatial Wheels](https://github.com/corbel-spatial/geospatial-wheels-index)
 
 ### Google Earth Engine
-Harmonized Sentinel-2 L2A products were queried from Google Earth Engine (GEE) for efficient data cleaning, pixel masking, and data export. This simplified batch processing for composites and avoided the extra cleaning Copernicus Browser data requires (e.g. bottom-of-atmosphere (BOA) reflectance and offsets). I masked the data with scene classification layers (SCL) before export, then saved the composites as GeoTIFFs in Google Drive. I also used GEE to practice writing queries and authenticating for batch processing, instead of working with large Copernicus Browser downloads. See [`earth_engine_data.ipynb`](earth_engine_data.ipynb.ipynb) for Sentinel-2 L2A and Dynamic World V1 queries.
+Harmonized Sentinel-2 L2A products were queried from Google Earth Engine (GEE) for efficient data cleaning, pixel masking, and data export. This simplified batch processing for composites and avoided the extra cleaning Copernicus Browser data requires (e.g. bottom-of-atmosphere (BOA) reflectance and offsets). I masked the data with scene classification layers (SCL) before export, then saved the composites as GeoTIFFs in Google Drive. I also used GEE to practice writing queries and authenticating for batch processing, instead of working with large Copernicus Browser downloads. See [`earth_engine_data.ipynb`](earth_engine_data.ipynb) for Sentinel-2 L2A and Dynamic World V1 queries.
 
 ### Python Libraries 
 - **Geospatial & Remote Sensing**: affine, rasterio, GDAL (via osgeo), pyproj, shapely, affine, earthengine-api (ee)
