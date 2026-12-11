@@ -22,7 +22,7 @@ I queried Harmonized Sentinel-2 L2A products from Google Earth Engine (GEE) for 
 I imported the GeoTIFFs in [`Datasets`](Datasets) with rasterio and read band data and metadata to check NoData values and bounds, resolution, and coordinate reference systems (CRS). I converted NoData values to NaN, used the 10 m Sentinel-2 L2A grid as the reference grid for reprojection, and cropped the data to match the DEM AOI. I calculated slope from the DEM with GDAL. I automated the Sentinel loading to handle multiple rasters, using dictionaries to store metadata and band-level data, and plotted each dataset with matplotlib as a validation check. See [`data_cleaning.ipynb`](data_cleaning.ipynb) section **Data Cleaning** for full workflow. 
 
 ### K-means and Statistical Analysis
-I ran preliminary statistics on NDVI, elevation, and slope under a shared validity pixel mask, using NumPy and SciPy to examine distributions, anomalies, and Pearson correlations between datasets. I then compared the August NDVI composites from 2024 to 2026 under a separate shared validity mask. I quantified change by counting the pixels whose NDVI change exceeded set thresholds, shown in NDVI difference plots, and tabulated the results in pandas DataFrames for quick reference. See [`data_cleaning.ipynb`](data_cleaning.ipynb) section **Temporal NDVI Change Statistics**.
+Preliminary statistics were computed for NDVI, elevation, and slope under a shared validity pixel mask, using NumPy and SciPy to examine distributions, anomalies, and Pearson correlations between datasets. I then compared the August NDVI composites from 2024 to 2026 under a separate shared validity mask. I quantified change by counting the pixels whose NDVI change exceeded set thresholds, shown in NDVI difference plots, and tabulated the results in pandas DataFrames for quick reference. See [`data_cleaning.ipynb`](data_cleaning.ipynb) section **Temporal NDVI Change Statistics**.
 
 I used K-means clustering, an unsupervised method, in two ways. First, I clustered NDVI alone for each composite year to visualize how the clusters change between 2024 to 2026. Second, I ran K-means on a combined feature set of NDVI, elevation, and slope to see how terrain relates to NDVI patterns. See [`data_cleaning.ipynb`](data_cleaning.ipynb) sections **K-Means Clustering and Correlation** and **K-Means NDVI Clustering** for more details.
 
@@ -60,7 +60,7 @@ Lastly, the RandomForest analysis is found under sections **Data Analysis\Random
 - Trained on a 200,000-pixel subset and evaluated on a spatial block split: train accuracy (0.946), test accuracy (0.936).<br>
 - F1 scores: Trees (0.966), Built (0.907), Shrub and Scrub (0.506), Grass (0.403), and Bare (0.388).<br>
 - Small classes score low on precision, where a subset of the Trees class is mislabelled as Grass, Shrub and Scrub, or Bare.<br>
-- Scores measure agreement with DW V1 labels dervied from Sentinel-2 output, not ground truth.<br>
+- Scores measure agreement with DW V1 labels derived from Sentinel-2 output, not ground truth. This results in overfitting, with some leakage.<br>
 - Tuning n_estimators, max_features, and min_samples_leaf found no gain over near-default settings.<br>
 
 ![Random forest predictions](./Assets/RandomForest_predictions.png)<br>
